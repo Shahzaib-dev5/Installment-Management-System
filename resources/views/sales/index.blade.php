@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', 'Sale Management')
+@section('content')
+<div class="d-flex justify-content-between mb-3"><form class="d-flex gap-2"><input name="search" class="form-control" placeholder="Agreement or customer" value="{{ request('search') }}"><button class="btn btn-outline-primary">Search</button></form><a class="btn btn-primary" href="{{ route('sales.create') }}">Create Sale</a></div>
+<div class="card p-3"><table class="table datatable"><thead><tr><th>Agreement</th><th>Customer</th><th>Product</th><th>Sale Date</th><th>Price</th><th>Down Payment</th><th>Recovery Officer</th><th>Status</th><th></th></tr></thead><tbody>@foreach($sales as $sale)<tr><td>{{ $sale->agreement_number }}</td><td>{{ $sale->customer->name }}</td><td>{{ $sale->items->first()?->product?->name }}</td><td>{{ $sale->sale_date->format('d M Y') }}</td><td>Rs {{ number_format($sale->product_price) }}</td><td>Rs {{ number_format($sale->down_payment) }}</td><td>{{ $sale->recoveryOfficer?->name }}</td><td>{{ $sale->status }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ route('sales.show', $sale) }}">Details</a></td></tr>@endforeach</tbody></table>{{ $sales->links() }}</div>
+@endsection

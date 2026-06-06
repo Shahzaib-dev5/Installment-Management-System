@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', 'Agreement '.$sale->agreement_number)
+@section('content')
+<div class="no-print mb-3"><button onclick="window.print()" class="btn btn-primary">Print / Save PDF</button></div>
+<div class="document-page shadow-sm"><h1 class="h3">Sale Agreement</h1><p><strong>Agreement:</strong> {{ $sale->agreement_number }} | <strong>Contract:</strong> {{ $sale->contract_number }}</p><p>This agreement is made between {{ $company?->company_name ?? 'IMS Finance' }} and {{ $sale->customer->name }} for the installment sale of {{ $sale->items->first()?->product?->name }}.</p><p>Total product price is Rs {{ number_format($sale->product_price) }}, down payment is Rs {{ number_format($sale->down_payment) }}, and remaining balance is Rs {{ number_format($sale->remaining_balance) }} payable in {{ $sale->number_of_installments }} {{ $sale->installment_type }} installments.</p><h2 class="h6">Guarantors</h2><ul>@foreach($sale->customer->guarantors as $g)<li>{{ $g->name }} - {{ $g->cnic }} - {{ $g->phone_number }}</li>@endforeach</ul><h2 class="h6">Terms & Conditions</h2><p>{{ $company?->terms_conditions }}</p><div class="row mt-5 text-center"><div class="col border-top pt-2">Customer Signature</div><div class="col border-top pt-2">Guarantor Signature</div><div class="col border-top pt-2">Company Signature</div></div></div>
+@endsection
